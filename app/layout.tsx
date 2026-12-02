@@ -3,11 +3,9 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Geist } from 'next/font/google';
 import './globals.css';
+import { cn } from "@/lib/utils";
 
-const geist = Geist({
-  variable: '--font-sans',
-  subsets: ['latin'],
-});
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata = {
   title: 'Portfolio của mình',
@@ -20,7 +18,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={geist.variable}
+      className={cn("font-sans", geist.variable)}
       suppressHydrationWarning
     >
       <body>
