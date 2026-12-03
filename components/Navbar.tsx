@@ -9,7 +9,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 const navigation = [
   { href: '/', label: 'Trang chủ', icon: House },
   { href: '/about', label: 'Giới thiệu', icon: UserRound },
-  { href: '/#interests', label: 'Lĩnh vực', icon: Layers },
+  { href: '/skills', label: 'Kỹ năng', icon: Layers },
   { href: '/projects', label: 'Dự án', icon: FolderCode },
 ];
 
@@ -19,7 +19,6 @@ export default function Navbar() {
   const menuButton = useRef<HTMLButtonElement>(null);
 
   function isActive(href: string) {
-    if (href.includes('#')) return false;
     return pathname === href || (href !== '/' && pathname?.startsWith(`${href}/`));
   }
 
