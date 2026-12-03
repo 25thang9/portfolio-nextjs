@@ -40,12 +40,10 @@ export default function Footer() {
             <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (mở tab mới)" className="pf-footer-social">
               <SocialIcon name="github" />
               GitHub
-              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (mở tab mới)" className="pf-footer-social">
               <SocialIcon name="linkedin" />
               LinkedIn
-              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
         </div>

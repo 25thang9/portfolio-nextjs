@@ -29,7 +29,7 @@ export default function HomePage() {
           <p className="hero-description">Mình là sinh viên năm cuối chuyên ngành Vật lý Tin học, định hướng nghiên cứu Robotics, Trí tuệ nhân tạo, Học máy và Học tăng cường. Mình quan tâm đến các ứng dụng điều khiển thông minh, mô phỏng, hệ thống nhúng và phát triển phần mềm, hướng đến việc kết hợp các thuật toán AI với hệ thống robot trong thực tế.</p>
           <div className="hero-actions">
             <Link href="/projects" className="portfolio-button primary">Khám phá dự án <ArrowRight size={17} aria-hidden="true"/></Link>
-            <Link href="/about" className="portfolio-button secondary"><UserRound size={17} aria-hidden="true"/> Về mình</Link>
+            <Link href="/about" className="portfolio-button secondary"><UserRound size={17} aria-hidden="true"/> Giới thiệu</Link>
           </div>
         </div>
         <div className="hero-art">
