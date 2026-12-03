@@ -1,5 +1,6 @@
 'use client';
 
+import { useLanguage } from '@/components/LanguageProvider';
 import { useMemo, useState } from 'react';
 import { Bot, BrainCircuit, CircuitBoard, Code2, Cpu, Globe, Layers, Search, X, type LucideIcon } from 'lucide-react';
 import type { SkillGroup } from '@/lib/skills';
@@ -19,6 +20,7 @@ function normalize(value: string) {
 }
 
 export default function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
+  const { t } = useLanguage();
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
 
@@ -27,12 +29,12 @@ export default function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
     return groups
       .filter((group) => category === 'all' || group.id === category)
       .map((group) => {
-        const groupMatch = normalize(`${group.title} ${group.filterLabel} ${group.description}`).includes(term);
+        const groupMatch = normalize(`${group.title} ${group.filterLabel} ${group.description} ${t(group.description)}`).includes(term);
         const skills = groupMatch ? group.skills : group.skills.filter((skill) => normalize(skill).includes(term));
         return { ...group, skills };
       })
       .filter((group) => group.skills.length > 0);
-  }, [groups, category, query]);
+  }, [groups, category, query, t]);
 
   function reset() {
     setCategory('all');
@@ -41,23 +43,23 @@ export default function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
 
   return (
     <>
-      <section className={styles.toolbar} aria-label="Tìm kiếm và lọc kỹ năng">
+      <section className={styles.toolbar} aria-label={t("Tìm kiếm và lọc kỹ năng")}>
         <div className={styles.searchRow}>
           <div className={styles.searchBox}>
             <Search size={20} aria-hidden="true" />
             <input
               type="search"
-              aria-label="Tìm kiếm kỹ năng"
-              placeholder="Tìm kiếm kỹ năng..."
+              aria-label={t("Tìm kiếm kỹ năng")}
+              placeholder={t("Tìm kiếm kỹ năng...")}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
-            {query && <button type="button" className={styles.clear} aria-label="Xóa từ khóa" onClick={() => setQuery('')}><X size={18} aria-hidden="true" /></button>}
+            {query && <button type="button" className={styles.clear} aria-label={t("Xóa từ khóa")} onClick={() => setQuery('')}><X size={18} aria-hidden="true" /></button>}
           </div>
-          <button type="button" className={styles.reset} onClick={reset} disabled={category === 'all' && !query}>Đặt lại</button>
+          <button type="button" className={styles.reset} onClick={reset} disabled={category === 'all' && !query}>{t("Đặt lại")}</button>
         </div>
-        <div className={styles.filters} role="group" aria-label="Nhóm kỹ năng">
-          <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}><Layers size={17} aria-hidden="true" /> Tất cả</button>
+        <div className={styles.filters} role="group" aria-label={t("Nhóm kỹ năng")}>
+          <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}><Layers size={17} aria-hidden="true" />{" "+t("Tất cả")}</button>
           {groups.map((group) => {
             const Icon = icons[group.icon] ?? Code2;
             return (
@@ -68,9 +70,9 @@ export default function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
           })}
         </div>
       </section>
-      <span className="sr-only" role="status">{filtered.length ? "Danh sách công nghệ đã cập nhật." : "Không tìm thấy công nghệ phù hợp."}</span>
+      <span className="sr-only" role="status">{filtered.length ? t("Danh sách công nghệ đã cập nhật.") : t("Không tìm thấy công nghệ phù hợp.")}</span>
       {filtered.length ? (
-        <section className={styles.grid} aria-label="Danh sách kỹ năng">
+        <section className={styles.grid} aria-label={t("Danh sách kỹ năng")}>
           {filtered.map((group) => {
             const Icon = icons[group.icon] ?? Code2;
             return (
@@ -79,7 +81,7 @@ export default function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
                   <div className={styles.icon}><Icon size={28} strokeWidth={1.8} aria-hidden="true" /></div>
                 </div>
                 <h2>{group.title}</h2>
-                <p>{group.description}</p>
+                <p>{t(group.description)}</p>
                 <ul className={styles.tags}>
                   {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
                 </ul>
@@ -90,9 +92,9 @@ export default function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
       ) : (
         <div className={styles.empty}>
           <Search size={36} aria-hidden="true" />
-          <h2>Không tìm thấy kỹ năng phù hợp</h2>
-          <p>Thử từ khóa khác hoặc đặt lại bộ lọc.</p>
-          <button type="button" className="portfolio-button primary" onClick={reset}>Xem tất cả kỹ năng</button>
+          <h2>{t("Không tìm thấy kỹ năng phù hợp")}</h2>
+          <p>{t("Thử từ khóa khác hoặc đặt lại bộ lọc.")}</p>
+          <button type="button" className="portfolio-button primary" onClick={reset}>{t("Xem tất cả kỹ năng")}</button>
         </div>
       )}
     </>

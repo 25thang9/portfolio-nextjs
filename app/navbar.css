@@ -90,3 +90,40 @@
     transition: none;
   }
 }
+
+
+.portfolio-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--pf-line);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.portfolio-language button {
+  min-width: 33px;
+  min-height: 32px;
+  padding: 4px 7px;
+  font-size: .8rem;
+  font-weight: 500;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.portfolio-language button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--pf-violet);
+}
+.portfolio-language button:focus-visible {
+  outline: 2px solid var(--pf-violet);
+  outline-offset: 2px;
+}
+.portfolio-language button:disabled { opacity: .6; cursor: wait; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .portfolio-nav { flex-wrap: wrap; gap: 10px; }
+  .portfolio-nav .portfolio-desktop-links { display: none; }
+  .portfolio-menu-toggle { display: inline-flex; }
+  .portfolio-mobile-links:not([hidden]) { display: grid; flex-basis: 100%; gap: 5px; padding-top: 10px; border-top: 1px solid var(--pf-line); }
+  .portfolio-mobile-links a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 14px; border-radius: 12px; color: var(--foreground); font-size: .88rem; font-weight: 600; }
+}

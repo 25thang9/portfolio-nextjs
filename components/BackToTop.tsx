@@ -1,5 +1,6 @@
 'use client';
 
+import { useLanguage } from '@/components/LanguageProvider';
 import { useSyncExternalStore } from 'react';
 import { ArrowUp } from 'lucide-react';
 
@@ -17,6 +18,7 @@ function getServerSnapshot() {
 }
 
 export default function BackToTop() {
+  const { t } = useLanguage();
   const visible = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   function scrollToTop() {
@@ -27,7 +29,7 @@ export default function BackToTop() {
   if (!visible) return null;
 
   return (
-    <button type="button" className="pf-back-top" onClick={scrollToTop} aria-label="Về đầu trang" title="Về đầu trang">
+    <button type="button" className="pf-back-top" onClick={scrollToTop} aria-label={t("Về đầu trang")} title={t("Về đầu trang")}>
       <ArrowUp size={22} aria-hidden="true" />
     </button>
   );

@@ -1,5 +1,6 @@
 'use client';
 
+import { useLanguage } from '@/components/LanguageProvider';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Pause, Play } from 'lucide-react';
 import styles from './Typewriter.module.css';
@@ -30,6 +31,7 @@ function getServerMotionPreference() {
 }
 
 export default function Typewriter() {
+  const { t } = useLanguage();
   const reducedMotion = useSyncExternalStore(
     subscribeMotion,
     getMotionPreference,
@@ -86,8 +88,8 @@ export default function Typewriter() {
         <button
           type="button"
           className={styles.toggle}
-          aria-label={paused ? 'Tiếp tục hiệu ứng đánh chữ' : 'Tạm dừng hiệu ứng đánh chữ'}
-          title={paused ? 'Tiếp tục' : 'Tạm dừng'}
+          aria-label={paused ? t("Tiếp tục hiệu ứng đánh chữ") : t("Tạm dừng hiệu ứng đánh chữ")}
+          title={paused ? t("Tiếp tục") : t("Tạm dừng")}
           onClick={() => setPaused((value) => !value)}
         >
           {paused ? <Play size={13} aria-hidden="true"/> : <Pause size={13} aria-hidden="true"/>}

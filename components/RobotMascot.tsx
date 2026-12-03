@@ -1,9 +1,11 @@
 "use client";
 
+import { useLanguage } from '@/components/LanguageProvider';
 import { useEffect, useId, useRef, useState } from 'react';
 import styles from './RobotMascot.module.css';
 
 export default function RobotMascot() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const eyesRef = useRef<SVGGElement>(null);
@@ -49,14 +51,14 @@ export default function RobotMascot() {
   return (
     <div className={styles.mascot}>
       <div id={bubbleId} className={styles.bubble} hidden={!open}>
-        <strong>Xin chào! 👋</strong>
-        <span>Chào mừng bạn đến với portfolio của mình!</span>
+        <strong>{t("Xin chào! 👋")}</strong>
+        <span>{t("Chào mừng bạn đến với portfolio của mình!")}</span>
       </div>
       <button
         ref={buttonRef}
         type="button"
         className={styles.button}
-        aria-label={open ? 'Đóng lời chào của robot' : 'Chào robot'}
+        aria-label={open ? t("Đóng lời chào của robot") : t("Chào robot")}
         aria-expanded={open}
         aria-controls={bubbleId}
         onClick={() => setOpen(value => !value)}

@@ -1,3 +1,6 @@
+'use client';
+
+import { useLanguage } from '@/components/LanguageProvider';
 import Link from 'next/link';
 import { ArrowRight, Bot, BrainCircuit, Code2, Globe, MonitorCog } from 'lucide-react';
 import { Card } from '@/components/ui/card';
@@ -24,18 +27,19 @@ export function ProjectArtwork({ category }: { category: Project['category'] }) 
 }
 
 export default function ProjectCard({ project }: { project: Project }) {
+  const { t } = useLanguage();
   return (
     <Card className={styles.card}>
       <Link href={`/projects/${project.slug}`} className={styles.cardLink}>
         <ProjectArtwork category={project.category} />
         <div className={styles.cardBody}>
           <span className={styles.category}>{categoryLabels[project.category]}</span>
-          <h2>{project.title}</h2>
-          <p>{project.description}</p>
-          <ul className={styles.tags} aria-label="Công nghệ sử dụng">
+          <h2>{t(project.title)}</h2>
+          <p>{t(project.description)}</p>
+          <ul className={styles.tags} aria-label={t("Công nghệ sử dụng")}>
             {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
-          <span className={styles.more}>Xem chi tiết <ArrowRight size={17} aria-hidden="true" /></span>
+          <span className={styles.more}>{t("Xem chi tiết")+" "}<ArrowRight size={17} aria-hidden="true" /></span>
         </div>
       </Link>
     </Card>
