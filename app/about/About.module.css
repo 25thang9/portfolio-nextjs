@@ -1,5 +1,5 @@
 .heading { margin: 0 0 24px; padding: 10px 0 0; }
-.heading h1 { margin: 14px 0 6px; font-size: clamp(2.2rem, 5vw, 3.75rem); font-weight: 800; line-height: 1.15; letter-spacing: -.055em; }
+.heading h1 { margin: 14px 0 6px; font-size: clamp(2.2rem, 5vw, 3.75rem); font-weight: 650; line-height: 1.15; letter-spacing: -.055em; }
 .heading h1 span, .copy h2 span { color: var(--pf-violet); }
 .heading p { color: var(--muted-foreground); font-size: .95rem; }
 .profile { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr); align-items: center; gap: clamp(24px, 4vw, 52px); padding: clamp(24px, 4vw, 48px); border: 1px solid var(--pf-line); border-radius: 28px; background: radial-gradient(ellipse at 8% 25%, var(--pf-glow), transparent 55%), var(--pf-panel); box-shadow: 0 12px 36px var(--pf-shadow); }
@@ -9,15 +9,15 @@
 .location, .detail { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: .85rem; line-height: 1.6; }
 .location svg, .detail svg { color: var(--pf-violet); flex-shrink: 0; }
 .copy { min-width: 0; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--pf-violet); font-size: .72rem; font-weight: 750; letter-spacing: .09em; }
-.copy h2 { margin: 12px 0 4px; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.25; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--pf-violet); font-size: .72rem; font-weight: 600; letter-spacing: .09em; }
+.copy h2 { margin: 12px 0 4px; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.25; }
 .copy p { margin: 13px 0 0; color: var(--muted-foreground); font-size: .95rem; line-height: 1.85; }
-.copy p.subtitle { color: var(--pf-violet); font-weight: 650; margin-top: 5px; }
+.copy p.subtitle { color: var(--pf-violet); font-weight: 500; margin-top: 5px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px; }
-.tags span, .status { border: 1px solid var(--pf-line); border-radius: 999px; padding: 5px 11px; background: var(--accent); color: var(--pf-violet); font-size: .75rem; font-weight: 650; }
+.tags span, .status { border: 1px solid var(--pf-line); border-radius: 999px; padding: 5px 11px; background: var(--accent); color: var(--pf-violet); font-size: .75rem; font-weight: 400; }
 .education { margin-top: 44px; }
 .sectionHeading { margin-bottom: 24px; }
-.sectionHeading h2 { display: flex; align-items: center; gap: 10px; margin: 5px 0 0; font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 750; letter-spacing: -.035em; }
+.sectionHeading h2 { display: flex; align-items: center; gap: 10px; margin: 5px 0 0; font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 600; letter-spacing: -.035em; }
 .sectionHeading svg { color: var(--pf-violet); flex-shrink: 0; }
 .timeline { position: relative; list-style: none; display: grid; gap: 22px; padding: 0; margin: 0; }
 .timeline::before { content: ''; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; background: var(--pf-line); }
@@ -27,12 +27,12 @@
 .educationCard.current { border-color: var(--ring); }
 .educationCard:hover { transform: translateY(-3px); border-color: var(--ring); box-shadow: 0 12px 30px var(--pf-glow); }
 .cardTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.period { font-size: .86rem; font-weight: 750; color: var(--pf-violet); }
+.period { font-size: .86rem; font-weight: 500; color: var(--pf-violet); }
 .status { display: inline-flex; align-items: center; gap: 6px; }
 .status > span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.educationCard h3 { font-size: clamp(1rem, 2vw, 1.24rem); font-weight: 750; line-height: 1.5; margin: 13px 0 7px; }
+.educationCard h3 { font-size: clamp(1rem, 2vw, 1.24rem); font-weight: 600; line-height: 1.5; margin: 13px 0 7px; }
 .detail { margin-top: 6px; }
-.schoolLink { display: inline-block; margin-top: 14px; font-size: .84rem; font-weight: 650; color: var(--pf-violet); text-decoration: underline; text-underline-offset: 4px; }
+.schoolLink { display: inline-block; margin-top: 14px; font-size: .84rem; font-weight: 500; color: var(--pf-violet); text-decoration: underline; text-underline-offset: 4px; }
 .schoolLink:hover { color: var(--pf-pink); }
 @media (max-width: 680px) {
   .profile { grid-template-columns: 1fr; border-radius: 22px; }
@@ -49,11 +49,11 @@
 }
 .highSchoolHonors { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
 .highSchoolHonors span { display:flex; flex-direction:column; gap:4px; padding:14px; border:1px solid var(--pf-line); border-radius:14px; color:var(--muted-foreground); background:var(--background); font-size:.85rem; }
-.highSchoolHonors strong { color:var(--pf-violet); font-size:1.3rem; }
+.highSchoolHonors strong { color:var(--pf-violet); font-size:1.3rem; font-weight:600; }
 
 /* Readable typography */
 .heading h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-.heading p, .copy p { font-size: 1.125rem; }
+.heading p, .copy p { font-size: 1.125rem; font-weight: 400; }
 .copy h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); }
 .eyebrow { font-size: .875rem; }
 .location, .detail, .schoolLink, .period { font-size: 1rem; }
