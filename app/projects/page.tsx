@@ -1,31 +1,24 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { FolderCode } from 'lucide-react';
+import ProjectCard from '@/components/ProjectCard';
 import { projects } from '@/lib/projects';
-import { TagFilter } from '@/components/TagFilter';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import styles from './Projects.module.css';
 
-const tags = [...new Set(projects.flatMap((p) => p.tags))];
+export const metadata: Metadata = {
+  title: 'Dự án | Vũ Thị Thanh Thảo',
+  description: 'Các dự án cá nhân về robotics, trí tuệ nhân tạo, tự động hóa và phát triển phần mềm.',
+};
 
 export default function ProjectsPage() {
   return (
-    <main className="p-8">
-      <h1 className="text-2xl font-bold">Dự án</h1>
-      <TagFilter tags={tags} />
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {projects.map((p) => (
-          <Card key={p.slug}>
-            <CardHeader>
-              <CardTitle>
-                <Link href={`/projects/${p.slug}`}>{p.title}</Link>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>{p.description}</CardContent>
-          </Card>
-        ))}
+    <main className="portfolio-home">
+      <header className={styles.heading}>
+        <span className="hero-kicker"><FolderCode size={15} aria-hidden="true" /> PROJECTS &amp; DEVELOPMENT</span>
+        <h1>Dự án <span>cá nhân</span></h1>
+        <p>Các dự án trong quá trình học tập, nghiên cứu và phát triển phần mềm.</p>
+      </header>
+      <div className={styles.grid}>
+        {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
       </div>
     </main>
   );
