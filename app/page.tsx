@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import RobotMascot from '@/components/RobotMascot';
 import { ArrowRight, ArrowUpRight, Bot, BrainCircuit, Code2, Cpu, GraduationCap, MapPin, Sparkles, UserRound } from 'lucide-react';
 
 const interests = [
@@ -14,28 +15,6 @@ const featured = [
   { title: 'Điều khiển chân robot 3-DOF', text: 'Điều khiển chuyển động chân robot bằng reinforcement learning.', tag: 'AI / RL', icon: BrainCircuit },
   { title: 'Portfolio cá nhân', text: 'Website giới thiệu bản thân, kỹ năng và dự án cá nhân.', tag: 'Web', icon: Code2 },
 ];
-
-function RobotMascot() {
-  return (
-    <svg className="robot-mascot" viewBox="0 0 160 164" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="robotShell" x1="28" y1="20" x2="132" y2="150" gradientUnits="userSpaceOnUse"><stop stopColor="#fff"/><stop offset=".5" stopColor="#e9ddff"/><stop offset="1" stopColor="#9982da"/></linearGradient>
-        <linearGradient id="robotScreen" x1="37" y1="40" x2="120" y2="88" gradientUnits="userSpaceOnUse"><stop stopColor="#19142f"/><stop offset="1" stopColor="#39235f"/></linearGradient>
-        <radialGradient id="robotEye"><stop stopColor="#fff"/><stop offset=".4" stopColor="#e9b9ff"/><stop offset="1" stopColor="#9b57e8"/></radialGradient>
-      </defs>
-      <ellipse cx="80" cy="153" rx="43" ry="6" fill="#8155c7" opacity=".22"/>
-      <path d="M80 27V13" stroke="#ba9ff0" strokeWidth="4" strokeLinecap="round"/><circle cx="80" cy="10" r="6" fill="#d9b6ff"/>
-      <rect x="47" y="116" width="28" height="28" rx="13" fill="url(#robotShell)" stroke="#af9bdf"/><rect x="85" y="116" width="28" height="28" rx="13" fill="url(#robotShell)" stroke="#af9bdf"/>
-      <rect x="43" y="82" width="74" height="52" rx="25" fill="url(#robotShell)" stroke="#af9bdf"/>
-      <rect x="28" y="87" width="21" height="34" rx="10" transform="rotate(14 28 87)" fill="url(#robotShell)"/><rect x="111" y="87" width="21" height="34" rx="10" transform="rotate(-14 111 87)" fill="url(#robotShell)"/>
-      <rect x="20" y="25" width="120" height="70" rx="35" fill="url(#robotShell)" stroke="#b5a1e8" strokeWidth="2"/>
-      <rect x="29" y="34" width="102" height="52" rx="26" fill="url(#robotScreen)"/>
-      <ellipse cx="58" cy="59" rx="7" ry="11" fill="url(#robotEye)"/><ellipse cx="102" cy="59" rx="7" ry="11" fill="url(#robotEye)"/>
-      <path d="M75 72Q80 76 85 72" stroke="#d9b6ff" strokeWidth="2" strokeLinecap="round"/>
-      <path d="M80 96L85 104L80 112L75 104Z" fill="#a66be9"/><path d="M43 38Q80 29 114 40" stroke="white" strokeOpacity=".16" strokeWidth="2" strokeLinecap="round"/>
-    </svg>
-  );
-}
 
 export default function HomePage() {
   return (
