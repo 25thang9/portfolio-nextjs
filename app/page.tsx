@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import RobotMascot from '@/components/RobotMascot';
+import Typewriter from '@/components/Typewriter';
 import { ArrowRight, ArrowUpRight, Bot, BrainCircuit, Code2, Cpu, GraduationCap, MapPin, Sparkles, UserRound } from 'lucide-react';
 
 const interests = [
@@ -24,7 +25,7 @@ export default function HomePage() {
           <span className="hero-kicker"><Sparkles size={14} aria-hidden="true"/> PHYSICS INFORMATICS</span>
           <p className="hero-greeting">Xin chào, mình là</p>
           <h1 id="hero-title">Vũ Thị <span>Thanh Thảo</span></h1>
-          <p className="hero-role"><span className="role-dot"/> Robotics &amp; AI Research</p>
+          <div className="hero-role"><span className="role-dot" aria-hidden="true"/><Typewriter/></div>
           <p className="hero-description">Mình là sinh viên năm cuối chuyên ngành Vật lý Tin học, định hướng nghiên cứu Robotics, Trí tuệ nhân tạo, Học máy và Học tăng cường. Mình quan tâm đến các ứng dụng điều khiển thông minh, mô phỏng, hệ thống nhúng và phát triển phần mềm, hướng đến việc kết hợp các thuật toán AI với hệ thống robot trong thực tế.</p>
           <div className="hero-actions">
             <Link href="/projects" className="portfolio-button primary">Khám phá dự án <ArrowRight size={17} aria-hidden="true"/></Link>

@@ -1,0 +1,73 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.5;
+}
+
+.words {
+  display: inline-grid;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.words > span {
+  grid-area: 1 / 1;
+}
+
+.reserve {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  vertical-align: -0.08em;
+}
+
+.text .cursor {
+  animation: blink 900ms step-end infinite;
+}
+
+.text .paused {
+  animation: none;
+}
+
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: background 180ms, opacity 180ms;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  background: var(--accent);
+  opacity: 1;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text .cursor { animation: none; }
+  .toggle { transition: none; }
+}
