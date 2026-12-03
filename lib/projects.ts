@@ -21,8 +21,49 @@ export const categoryLabels: Record<ProjectCategory, string> = {
 
 export const projects: Project[] = [
   {
+    "slug": "capstone-flow",
+    "title": "Capstone Flow",
+    "description": "Đồ án nhóm xây dựng hệ thống quản lý và đăng ký đề tài đồ án giữa sinh viên và giảng viên.",
+    "category": "web",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "details": [
+      "Dự án nhóm trong học phần Phát triển ứng dụng web.",
+      "Hỗ trợ tra cứu đề tài, đăng ký và theo dõi phản hồi từ giảng viên.",
+      "Phân công phụ trách chức năng dành cho giảng viên."
+    ],
+    "github": "https://github.com/25thang9/capstone-flow",
+    "demo": "https://capstone-flow.vercel.app/"
+  },
+  {
+    "slug": "finance-planner",
+    "title": "Finance Planner",
+    "description": "Ứng dụng quản lý tài chính cá nhân, theo dõi thu chi, ngân sách và mục tiêu tiết kiệm.",
+    "category": "web",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Better Auth",
+      "Recharts"
+    ],
+    "details": [
+      "Quản lý giao dịch thu chi, thống kê và ngân sách.",
+      "Theo dõi mục tiêu tiết kiệm, nhập và xuất CSV, quy đổi ngoại tệ.",
+      "Hỗ trợ xác thực người dùng và chế độ sáng tối."
+    ],
+    "github": "https://github.com/25thang9/finance-planner",
+    "demo": "https://finance-planner-25thang9.vercel.app/"
+  },
+  {
     "slug": "portfolio",
-    "title": "Portfolio cá nhân",
+    "title": "Portfolio React",
     "description": "Website giới thiệu bản thân, kỹ năng và các dự án cá nhân.",
     "category": "web",
     "tags": [
@@ -41,19 +82,22 @@ export const projects: Project[] = [
     "demo": "https://vttt-portfolio.vercel.app/"
   },
   {
-    "slug": "machine-cycle-time",
-    "title": "Machine Sequence & Cycle Time Tool",
-    "description": "Công cụ quản lý sequence và cycle time của máy.",
-    "category": "automation",
+    "slug": "cv",
+    "title": "CV cá nhân",
+    "description": "Website CV giới thiệu bản thân, kỹ năng, dự án và liên hệ.",
+    "category": "web",
     "tags": [
-      "Python",
-      "PySide6",
-      "SQLite"
+      "HTML",
+      "CSS",
+      "JavaScript"
     ],
     "details": [
-      "Tính toán thời gian chu kỳ hoạt động của máy.",
-      "Trình bày biểu đồ thời gian và hỗ trợ xác định điểm nghẽn trong chu trình."
-    ]
+      "Xây dựng website CV bằng HTML, CSS và JavaScript.",
+      "Hiển thị thông tin giới thiệu, kỹ năng và danh sách dự án.",
+      "Tích hợp tìm kiếm dự án và chuyển đổi giao diện sáng tối."
+    ],
+    "github": "https://github.com/25thang9/CV",
+    "demo": "https://cv-25thang9.vercel.app/"
   },
   {
     "slug": "keyence-kv8000",
@@ -86,67 +130,6 @@ export const projects: Project[] = [
       "Hỗ trợ phân quyền người dùng và tính năng mã vạch."
     ],
     "github": "https://github.com/25thang9/warehouse-management-system"
-  },
-  {
-    "slug": "pet-management",
-    "title": "Pet Management System",
-    "description": "Chương trình quản lý thông tin thú cưng.",
-    "category": "software",
-    "tags": [
-      "C++",
-      "OOP"
-    ],
-    "details": [
-      "Phát triển ứng dụng console quản lý thông tin thú cưng bằng C++.",
-      "Thực hiện theo nhóm 4 thành viên với kiến trúc mô-đun."
-    ],
-    "github": "https://github.com/25thang9/Pet-Management-System"
-  },
-  {
-    "slug": "robot-leg-3dof",
-    "title": "Điều khiển chân robot 3-DOF bằng Reinforcement Learning",
-    "description": "Điều khiển chuyển động chân robot bằng reinforcement learning.",
-    "category": "robotics",
-    "tags": [
-      "MATLAB",
-      "Simulink",
-      "Simscape Multibody",
-      "Reinforcement Learning",
-      "TD3",
-      "Robotics"
-    ],
-    "details": [
-      "Mô phỏng chuyển động chân robot ba bậc tự do.",
-      "Kết hợp bộ tạo dáng đi cơ sở, điều khiển PD và bộ điều khiển residual TD3.",
-      "Huấn luyện trong điều kiện ma sát thay đổi và đánh giá khả năng điều khiển chuyển động."
-    ]
-  },
-  {
-    "slug": "quadruped-12dof",
-    "title": "Robot bốn chân 12-DOF",
-    "description": "Mô phỏng và phát triển robot bốn chân 12 bậc tự do.",
-    "category": "robotics",
-    "tags": [
-      "Python",
-      "Reinforcement Learning",
-      "Robotics"
-    ],
-    "details": [
-      "Mô phỏng và phát triển robot bốn chân với 12 bậc tự do."
-    ]
-  },
-  {
-    "slug": "rl-python",
-    "title": "Mô phỏng Reinforcement Learning bằng Python",
-    "description": "Thử nghiệm các thuật toán reinforcement learning bằng Python.",
-    "category": "ai",
-    "tags": [
-      "Python",
-      "Reinforcement Learning"
-    ],
-    "details": [
-      "Thử nghiệm thuật toán học tăng cường trong môi trường mô phỏng bằng Python."
-    ]
   }
 ];
 
