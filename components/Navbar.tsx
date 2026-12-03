@@ -11,6 +11,7 @@ const navigation = [
   { href: '/about', label: 'Giới thiệu', icon: UserRound },
   { href: '/skills', label: 'Kỹ năng', icon: Layers },
   { href: '/projects', label: 'Dự án', icon: FolderCode },
+  { href: '/github', label: 'GitHub', icon: FolderCode },
 ];
 
 export default function Navbar() {
