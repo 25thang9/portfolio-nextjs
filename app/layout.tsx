@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import { Geist } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import BackToTop from '@/components/BackToTop';
 import './globals.css';
 import './portfolio.css';
 import './navbar.css';
+import './footer.css';
 
 const geist = Geist({ variable: '--font-portfolio-geist', subsets: ['latin'], display: 'swap' });
 
@@ -18,8 +21,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="vi" className={geist.variable} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Navbar />
-          {children}
+          <div className="portfolio-shell">
+            <Navbar />
+            <div className="portfolio-content">{children}</div>
+            <Footer />
+            <BackToTop />
+          </div>
         </ThemeProvider>
       </body>
     </html>
