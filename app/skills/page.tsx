@@ -14,7 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function SkillsPage() {
+export default async function SkillsPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const { q } = await searchParams;
+  const initialQuery = (typeof q === 'string' ? q : q?.[0] ?? '').slice(0, 100);
   const locale = await getLocale();
   const t = translator(locale);
   return (
@@ -24,7 +26,7 @@ export default async function SkillsPage() {
         <h1>{t("Kỹ năng")+" "}<span>{t("& Công nghệ")}</span></h1>
         <p>{t("Các công nghệ và kiến thức mình đã tiếp cận trong quá trình học tập, nghiên cứu và phát triển dự án.")}</p>
       </header>
-      <SkillsExplorer groups={skillGroups} />
+      <SkillsExplorer key={initialQuery} groups={skillGroups} initialQuery={initialQuery} />
     </main>
   );
 }

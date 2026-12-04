@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { House, UserRound, Layers, FolderCode, Sparkles, Menu, X, Mail } from 'lucide-react';
+import QuickSearch from '@/components/QuickSearch';
 import LanguageToggle from '@/components/LanguageToggle';
 import { ThemeToggle } from '@/components/theme-toggle';
 
@@ -53,6 +54,7 @@ export default function Navbar() {
         </div>
 
         <div className="portfolio-nav-actions">
+          <QuickSearch onNavigate={() => setOpen(false)} />
           <LanguageToggle />
           <div className="portfolio-theme"><ThemeToggle /></div>
           <button

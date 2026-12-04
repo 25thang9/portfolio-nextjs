@@ -120,10 +120,17 @@
   outline-offset: 2px;
 }
 .portfolio-language button:disabled { opacity: .6; cursor: wait; }
-@media (min-width: 761px) and (max-width: 1100px) {
+@media (min-width: 761px) and (max-width: 1250px) {
   .portfolio-nav { flex-wrap: wrap; gap: 10px; }
   .portfolio-nav .portfolio-desktop-links { display: none; }
   .portfolio-menu-toggle { display: inline-flex; }
   .portfolio-mobile-links:not([hidden]) { display: grid; flex-basis: 100%; gap: 5px; padding-top: 10px; border-top: 1px solid var(--pf-line); }
   .portfolio-mobile-links a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 14px; border-radius: 12px; color: var(--foreground); font-size: .88rem; font-weight: 600; }
 }
+
+/* Leave room for the quick-search button on narrow screens. */
+@media (max-width: 420px) {
+  .portfolio-nav-actions { gap: 5px; }
+  .portfolio-language button { min-width: 26px; padding-inline: 4px; }
+}
+#education-title, #achievement-heading { scroll-margin-top: 120px; }

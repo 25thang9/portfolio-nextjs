@@ -19,10 +19,10 @@ function normalize(value: string) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
 }
 
-export default function SkillsExplorer({ groups }: { groups: SkillGroup[] }) {
+export default function SkillsExplorer({ groups, initialQuery = '' }: { groups: SkillGroup[]; initialQuery?: string }) {
   const { t } = useLanguage();
   const [category, setCategory] = useState('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
 
   const filtered = useMemo(() => {
     const term = normalize(query);

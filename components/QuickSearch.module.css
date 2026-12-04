@@ -1,0 +1,27 @@
+.trigger { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 10px; border: 1px solid var(--pf-line); border-radius: 12px; color: var(--pf-violet); background: transparent; cursor: pointer; flex-shrink: 0; }
+.trigger:hover { background: var(--accent); border-color: var(--ring); }
+.trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.shortcut { font: 500 .72rem var(--font-portfolio-geist), sans-serif; color: var(--muted-foreground); white-space: nowrap; }
+.dialog { width: min(640px, calc(100vw - 24px)) !important; max-width: 640px !important; max-height: calc(100dvh - 24px); overflow: auto; gap: 12px !important; padding: 24px !important; border: 1px solid var(--pf-line) !important; border-radius: 24px !important; background: var(--background) !important; color: var(--foreground); box-shadow: 0 24px 100px var(--pf-shadow); }
+.title { font-size: 1.45rem !important; font-weight: 600 !important; color: var(--foreground); padding-right: 30px; }
+.description { font-size: .94rem; line-height: 1.55; color: var(--muted-foreground); }
+.inputBox { display: flex; align-items: center; gap: 10px; border: 1px solid var(--pf-line); background: var(--pf-panel); color: var(--pf-violet); padding: 0 14px; border-radius: 13px; }
+.inputBox:focus-within { border-color: var(--ring); box-shadow: 0 0 0 2px var(--pf-glow); }
+.inputBox svg { flex-shrink: 0; }
+.inputBox input { width: 100%; min-width: 0; min-height: 48px; background: transparent; color: var(--foreground); font-size: 1rem; outline: none; }
+.inputBox input::placeholder { color: var(--muted-foreground); }
+.resultsLabel { font-size: .8rem; color: var(--muted-foreground); padding: 0 4px; }
+.results { display: grid; gap: 4px; max-height: min(340px, 43dvh); overflow-y: auto; overscroll-behavior: contain; padding: 2px; scrollbar-width: thin; }
+.result { display: flex; align-items: center; gap: 11px; width: 100%; min-width: 0; text-align: left; padding: 10px; border: 1px solid transparent; border-radius: 12px; cursor: pointer; color: var(--foreground); }
+.result[aria-selected='true'], .result:hover { background: var(--accent); border-color: var(--pf-line); }
+.icon { width: 38px; height: 38px; display: grid; place-items: center; background: var(--pf-panel); border: 1px solid var(--pf-line); border-radius: 10px; color: var(--pf-violet); flex-shrink: 0; }
+.copy { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.copy strong { font-size: .96rem; font-weight: 500; overflow-wrap: anywhere; }
+.copy small { font-size: .8rem; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kind { font-size: .75rem; color: var(--pf-violet); white-space: nowrap; }
+.result > svg { flex-shrink: 0; color: var(--muted-foreground); }
+.empty { padding: 24px 8px; text-align: center; color: var(--muted-foreground); font-size: .95rem; }
+.footer { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; border-top: 1px solid var(--pf-line); padding-top: 12px; color: var(--muted-foreground); font-size: .75rem; }
+.footer kbd { border: 1px solid var(--pf-line); border-radius: 5px; padding: 2px 5px; font: inherit; color: var(--foreground); }
+@media (max-width: 1350px) { .shortcut { display: none; } .trigger { width: 40px; padding: 0; } }
+@media (max-width: 520px) { .dialog { padding: 17px !important; border-radius: 18px !important; } .kind { display: none; } .footer { gap: 8px; } }
