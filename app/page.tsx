@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import RobotMascot from '@/components/RobotMascot';
 import Typewriter from '@/components/Typewriter';
+import CvMenu from '@/components/CvMenu';
 import { projects } from '@/lib/projects';
 import { ArrowRight, ArrowUpRight, Bot, BrainCircuit, Code2, Cpu, GraduationCap, MapPin, Sparkles, UserRound } from 'lucide-react';
 
@@ -31,6 +32,7 @@ export default async function HomePage() {
           <div className="hero-actions">
             <Link href="/projects" className="portfolio-button primary">{t("Khám phá dự án")+" "}<ArrowRight size={17} aria-hidden="true"/></Link>
             <Link href="/about" className="portfolio-button secondary"><UserRound size={17} aria-hidden="true"/>{" "+t("Giới thiệu")}</Link>
+            <CvMenu />
           </div>
         </div>
         <div className="hero-art">
