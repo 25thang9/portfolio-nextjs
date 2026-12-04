@@ -11,14 +11,36 @@ import './globals.css';
 import './portfolio.css';
 import './navbar.css';
 import './footer.css';
+import './final.css';
+import { siteUrl } from '@/lib/site';
 
 const geist = Geist({ variable: '--font-portfolio-geist', subsets: ['latin'], display: 'swap' });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = translator(await getLocale());
+  const locale = await getLocale();
+  const t = translator(locale);
+  const title = t("Portfolio | Vũ Thị Thanh Thảo");
+  const description = t("Portfolio cá nhân của Vũ Thị Thanh Thảo — Robotics, AI, Machine Learning và Reinforcement Learning.");
   return {
-    title: t("Portfolio | Vũ Thị Thanh Thảo"),
-    description: t("Portfolio cá nhân của Vũ Thị Thanh Thảo — Robotics, AI, Machine Learning và Reinforcement Learning."),
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    applicationName: 'VTTT Portfolio',
+    keywords: ['Robotics', 'Artificial Intelligence', 'Machine Learning', 'Reinforcement Learning', 'Physics Informatics', 'Next.js'],
+    openGraph: {
+      type: 'website',
+      siteName: 'VTTT Portfolio',
+      title,
+      description,
+      locale: locale === 'vi' ? 'vi_VN' : 'en_US',
+      images: [{ url: '/portfolio-og.png', width: 1200, height: 630, alt: 'VTTT Portfolio' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/portfolio-og.png'],
+    },
   };
 }
 
