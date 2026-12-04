@@ -4,7 +4,7 @@ import { useLanguage } from '@/components/LanguageProvider';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
-import { House, UserRound, Layers, FolderCode, Sparkles, Menu, X } from 'lucide-react';
+import { House, UserRound, Layers, FolderCode, Sparkles, Menu, X, Mail } from 'lucide-react';
 import LanguageToggle from '@/components/LanguageToggle';
 import { ThemeToggle } from '@/components/theme-toggle';
 
@@ -14,6 +14,7 @@ const navigation = [
   { href: '/skills', label: 'Kỹ năng', icon: Layers },
   { href: '/projects', label: 'Dự án', icon: FolderCode },
   { href: '/github', label: 'GitHub', icon: FolderCode },
+  { href: '/contact', label: 'Liên hệ', icon: Mail },
 ];
 
 export default function Navbar() {

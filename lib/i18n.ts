@@ -1,6 +1,7 @@
 export type Locale = "vi" | "en";
 
 const english: Record<string, string> = {
+  "Liên hệ": "Contact",
   "& Công nghệ": "& Technology",
   "& Mã nguồn": "& Source Code",
   "(mở trong tab mới)": "(opens in a new tab)",
